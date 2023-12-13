@@ -7,9 +7,13 @@ import { turnUserAdminController } from "../modules/users/useCases/turnUserAdmin
 
 const usersRoutes = Router();
 
-usersRoutes.post("/", (request, response) =>
-  createUserController.handle(request, response)
-);
+usersRoutes.post("/", (request, response) => {
+  // const { name, email } = request.body;
+  // console.log(name, email);
+
+  return response.status(201).json({message:"Passou na rota inicial!"}).send()
+  // createUserController.handle(request, response)
+});
 
 usersRoutes.patch("/:user_id/admin", (request, response) =>
   turnUserAdminController.handle(request, response)
