@@ -1,7 +1,3 @@
-import express, { request, response } from "express";
+import { app } from ".";
 
-const app = express();
-
-app.use(express.json());
-
-app.listen(3333, () => console.log("Server is running!"));
+app.listen(6666, () => console.log("Server is running!"));
