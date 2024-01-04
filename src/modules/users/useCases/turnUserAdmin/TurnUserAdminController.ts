@@ -6,7 +6,13 @@ class TurnUserAdminController {
   constructor(private turnUserAdminUseCase: TurnUserAdminUseCase) {}
 
   handle(request: Request, response: Response): Response {
-    // Complete aqui
+     const { user_id } = request.params;
+    //  console.log(`Controller: ${user_id}`);
+     
+     this.turnUserAdminUseCase.execute({user_id})
+
+     
+    return response.status(200).send()
   }
 }
 

@@ -9,7 +9,17 @@ class TurnUserAdminUseCase {
   constructor(private usersRepository: IUsersRepository) {}
 
   execute({ user_id }: IRequest): User {
-    // Complete aqui
+    // console.log(`UseCase: ${user_id}`);
+    const user = this.usersRepository.findById(user_id);
+
+    if(!user) {
+      throw new Error("User not found");
+    }
+
+    this.usersRepository.turnAdmin(user)
+
+    return user
+
   }
 }
 

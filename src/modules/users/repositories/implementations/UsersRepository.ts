@@ -21,10 +21,11 @@ class UsersRepository implements IUsersRepository {
   create({ name, email }: ICreateUserDTO): User {
     const user = new User();
 
-    Object.assign(user,{
-        name, 
-        email,
-        created_at: new Date(),
+    Object.assign(user, {
+      name,
+      email,
+      admin: false,
+      created_at: new Date(),
     });
     console.log(user);
     this.users.push(user);
@@ -32,24 +33,31 @@ class UsersRepository implements IUsersRepository {
     return user;
   }
 
-//   findById(id: string): User | undefined {
-//     // Complete aqui
-//   }
+  findById(id: string): User | undefined {
+    const userId = this.users.find((user) => user.id === id);
 
-  findByEmail(email: string): User | undefined {
-    const user = this.users.find( (user) => user.email === email)
-
-    return user
+    return userId;
   }
 
-//   turnAdmin(receivedUser: User): User {
-//     // Complete aqui
-//   }
+  findByEmail(email: string): User | undefined {
+    const user = this.users.find((user) => user.email === email);
 
-//   list(): User[] {
-//     // Complete aqui
-//   }
+    return user;
+  }
+  
+  turnAdmin(receivedUser: User): User {
+    console.log("Entrou no turnAdmin")
+    console.log(receivedUser.email)
+    // Object.assign(receivedUser, {
+     
+    // });
 
+    return receivedUser;
+  }
+
+  //   list(): User[] {
+  //     // Complete aqui
+  //   }
 }
 
 export { UsersRepository };
