@@ -28,23 +28,28 @@ class UsersRepository implements IUsersRepository {
     });
     console.log(user);
     this.users.push(user);
+
+    return user;
   }
 
-  findById(id: string): User | undefined {
-    // Complete aqui
-  }
+//   findById(id: string): User | undefined {
+//     // Complete aqui
+//   }
 
   findByEmail(email: string): User | undefined {
-    // Complete aqui
+    const user = this.users.find( (user) => user.email === email)
+
+    return user
   }
 
-  turnAdmin(receivedUser: User): User {
-    // Complete aqui
-  }
+//   turnAdmin(receivedUser: User): User {
+//     // Complete aqui
+//   }
 
-  list(): User[] {
-    // Complete aqui
-  }
+//   list(): User[] {
+//     // Complete aqui
+//   }
+
 }
 
 export { UsersRepository };

@@ -10,13 +10,15 @@ class CreateUserUseCase {
   constructor(private usersRepository: IUsersRepository) {}
 
   execute({ email, name }: IRequest): User {
-       const useralreadyexist = this.usersRepository.findByEmail(email);
+      const useralreadyexist = this.usersRepository.findByEmail(email);
 
-       if (useralreadyexist) {
+      if (useralreadyexist) {
         throw new Error("email already exists!" ) ;
      }
    
-     this.usersRepository.create({ name, email });
+    this.usersRepository.create({ name, email });
+
+    return useralreadyexist
 
   }
 }
