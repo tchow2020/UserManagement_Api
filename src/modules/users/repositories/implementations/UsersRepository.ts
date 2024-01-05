@@ -45,18 +45,15 @@ class UsersRepository implements IUsersRepository {
     return user;
   }
   
-  turnAdmin(receivedUser: User): User {
-    console.log(receivedUser.admin)
-    
+  turnAdmin(receivedUser: User): User {    
     receivedUser.admin = true;
 
-    console.log(receivedUser)
     return receivedUser;
   }
 
-  //   list(): User[] {
-  //     // Complete aqui
-  //   }
+    list(): User[] {
+      // Complete aqui
+    }
 }
 
 export { UsersRepository };
