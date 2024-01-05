@@ -16,6 +16,10 @@ class TurnUserAdminUseCase {
       throw new Error("User not found");
     }
 
+    if(user.admin == true) {
+      return 
+    }
+
     this.usersRepository.turnAdmin(user)
 
     return user

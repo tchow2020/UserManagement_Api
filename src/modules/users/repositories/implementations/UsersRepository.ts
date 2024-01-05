@@ -46,12 +46,11 @@ class UsersRepository implements IUsersRepository {
   }
   
   turnAdmin(receivedUser: User): User {
-    console.log("Entrou no turnAdmin")
-    console.log(receivedUser.email)
-    // Object.assign(receivedUser, {
-     
-    // });
+    console.log(receivedUser.admin)
+    
+    receivedUser.admin = true;
 
+    console.log(receivedUser)
     return receivedUser;
   }
 
