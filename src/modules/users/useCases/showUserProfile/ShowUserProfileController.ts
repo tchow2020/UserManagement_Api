@@ -1,6 +1,7 @@
 import { Request, Response } from "express";
 
 import { ShowUserProfileUseCase } from "./ShowUserProfileUseCase";
+import { User } from "modules/users/model/User";
 
 class ShowUserProfileController {
   constructor(private showUserProfileUseCase: ShowUserProfileUseCase) {}
@@ -8,9 +9,9 @@ class ShowUserProfileController {
   handle(request: Request, response: Response): Response {
     const { user_id } = request.params;
 
-    console.log(user_id);
+    const user: User = this.showUserProfileUseCase.execute({user_id});
 
-    return response.status(200).send()
+    return response.status(200).json(user).send()
   }
 }
 

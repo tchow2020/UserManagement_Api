@@ -34,9 +34,9 @@ class UsersRepository implements IUsersRepository {
   }
 
   findById(id: string): User | undefined {
-    const userId = this.users.find((user) => user.id === id);
+    const user = this.users.find((user) => user.id === id);
 
-    return userId;
+    return user;
   }
 
   findByEmail(email: string): User | undefined {
@@ -51,9 +51,9 @@ class UsersRepository implements IUsersRepository {
     return receivedUser;
   }
 
-    list(): User[] {
-      // Complete aqui
-    }
+    // list(): User[] {
+    //   // Complete aqui
+    // }
 }
 
 export { UsersRepository };
