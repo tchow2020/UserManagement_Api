@@ -51,9 +51,12 @@ class UsersRepository implements IUsersRepository {
     return receivedUser;
   }
 
-    // list(): User[] {
-    //   // Complete aqui
-    // }
+    list(): User[] {
+      console.log(this.users)
+
+      return this.users
+
+    }
 }
 
 export { UsersRepository };

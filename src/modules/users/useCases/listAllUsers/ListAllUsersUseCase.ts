@@ -9,7 +9,14 @@ class ListAllUsersUseCase {
   constructor(private usersRepository: IUsersRepository) {}
 
   execute({ user_id }: IRequest): User[] {
-    // Complete aqui
+    console.log(`UseCase: ${user_id}`)
+
+    this.usersRepository.list()
+
+    if(this.usersRepository.findById(user_id)) {
+      
+    }
+
   }
 }
 
