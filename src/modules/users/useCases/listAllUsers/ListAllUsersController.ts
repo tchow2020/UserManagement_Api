@@ -10,11 +10,9 @@ class ListAllUsersController {
 
     console.log(`Controller: ${user_id}`)
 
-    this.listAllUsersUseCase.execute({user_id})
+    const user = this.listAllUsersUseCase.execute({user_id})
 
-    return response.status(200).json().send()
-    // return response.status(200).json({users: user_id})
-
+    return response.status(200).json({Users: user}).send()
   }
 }
 
