@@ -1,7 +1,9 @@
 import { User } from "../../model/User";
 import { IUsersRepository, ICreateUserDTO } from "../IUsersRepository";
+import { FormatDate } from "utils";
 
 class UsersRepository implements IUsersRepository {
+  
   private users: User[];
 
   private static INSTANCE: UsersRepository;
@@ -26,6 +28,7 @@ class UsersRepository implements IUsersRepository {
       email,
       admin: false,
       created_at: new Date(),
+      updated_at: null,
     });
     console.log(user);
     this.users.push(user);
@@ -47,6 +50,10 @@ class UsersRepository implements IUsersRepository {
   
   turnAdmin(receivedUser: User): User {    
     receivedUser.admin = true;
+
+    receivedUser.updated_at = new Date
+
+    console.log(receivedUser.updated_at)
 
     return receivedUser;
   }
