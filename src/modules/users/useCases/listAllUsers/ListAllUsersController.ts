@@ -6,11 +6,9 @@ class ListAllUsersController {
   constructor(private listAllUsersUseCase: ListAllUsersUseCase) {}
 
   handle(request: Request, response: Response): Response {
-    const { user_id }  = request.headers
+    const { user_id } = request.headers
 
-    console.log(`Controller: ${user_id}`)
-
-    const user = this.listAllUsersUseCase.execute({user_id})
+    const user = this.listAllUsersUseCase.execute({user_id: user_id as string})
 
     return response.status(200).json({Users: user}).send()
   }

@@ -48,12 +48,10 @@ class UsersRepository implements IUsersRepository {
     return user;
   }
   
-  turnAdmin(receivedUser: User): User {    
+  turnAdmin(receivedUser: User): User {
     receivedUser.admin = true;
 
     receivedUser.updated_at = new Date
-
-    console.log(receivedUser.updated_at)
 
     return receivedUser;
   }

@@ -1,7 +1,9 @@
 
 class FormatDate {
-    formatDate = (date: Date): string => date.toISOString().split('T')[0]
+    formatDate = (date_created: Date): string => 
+    date_created.toISOString().split('T')[0];
     
+    // date_updated.toISOString().split('T')[0];
 }
 
 export { FormatDate };

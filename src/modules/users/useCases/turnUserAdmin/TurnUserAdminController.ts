@@ -1,5 +1,4 @@
 import { Request, Response } from "express";
-import { FormatDate } from "utils";
 import { TurnUserAdminUseCase } from "./TurnUserAdminUseCase";
 
 class TurnUserAdminController {
